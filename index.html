@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stimulasi dari Keseharian (0–3 Tahun)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f6f2;--card:#fff;--ink:#1d2b24;--mute:#55655c;--line:#d3ded6;--leaf:#2f6b4f;--leaf-ink:#fff;--sun:#fff3d6;--sun-ink:#5a4310;--chip:#e3ede6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mute:#a6b6ac;--line:#2f3f36;--leaf:#6fc29a;--leaf-ink:#0f1c15;--sun:#3a3118;--sun-ink:#f2deaa;--chip:#25342b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mute:#a6b6ac;--line:#2f3f36;--leaf:#6fc29a;--leaf-ink:#0f1c15;--sun:#3a3118;--sun-ink:#f2deaa;--chip:#25342b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-weight:800;font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+h2{font-weight:800;font-size:1.15rem;margin:22px 0 8px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);margin-bottom:14px}
+.note{background:var(--sun);color:var(--sun-ink);border-radius:10px;padding:9px 12px;font-size:.88rem;margin-bottom:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+.modname{margin:10px 0 2px;font-weight:800;font-size:1.05rem}
+.bar{height:8px;border-radius:6px;background:var(--chip);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--leaf)}
+.small{font-size:.85rem;color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 4px;overflow-x:auto}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:8px 10px;font-weight:600;color:var(--mute)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--leaf)}
+.pick{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 10px}
+.pick .card{border-left:6px solid var(--leaf);border-radius:6px 14px 14px 6px}
+.card h3{margin:0 0 4px;font-size:1rem;font-weight:700;line-height:1.35}
+.meta{font-size:.88rem;color:var(--mute);margin:0 0 8px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 4px;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf);font-weight:700}
+ul.l{padding-left:20px;margin:0 0 10px}ul.l li{margin-bottom:6px}
+a{color:var(--leaf);word-break:break-word}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--leaf);background:var(--leaf);color:var(--leaf-ink);border-radius:10px;padding:9px 16px;font-weight:700}
+.btn.o{background:transparent;color:var(--leaf)}
+@media print{.chips,.tabs,.act,.seg,#pickwrap{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Stimulasi dari keseharian (0–3 tahun)</h1>
+<p class="lead">Ide aktivitas sederhana dengan benda di rumah. Pilih usia anak, coba satu dua aktivitas, lalu catat.</p>
+<div class="note">Bukan alat skrining atau diagnosis. Rentang usia hanya perkiraan; setiap anak berkembang dengan kecepatannya sendiri.</div>
+<div class="chips" id="chips" role="group" aria-label="Pilih usia anak"></div>
+<div class="modname" id="mname"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="small" id="prog"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script>
+var M=[
+{t:"0–6 bulan",n:"Sensori dasar dan kekuatan leher",a:[
+["Tummy time sambil melihat buku (saat terjaga dan diawasi)","Buku papan","Otot leher dan dada, mengikuti objek dengan mata"],
+["Variasi menggendong (depan/samping, sesuai petunjuk produk)","Kain gendongan aman","Kontrol kepala, pengalaman posisi tubuh"],
+["Pijat lembut dan gerakan kayuh kaki","Minyak/lotion bayi","Pengalaman taktil, relaksasi, kesadaran tubuh"],
+["Membaca, bercerita, bernyanyi, menanggapi celoteh","Suara ibu, buku","Pendengaran, bahasa, kedekatan"],
+["Mendengar ketukan sendok pada mangkuk plastik","Sendok, mangkuk plastik","Membedakan bunyi dan irama"],
+["Bercermin dan merespons ekspresi wajah","Cermin","Kontak mata, ekspresi wajah"]]},
+{t:"7–12 bulan",n:"Tekstur, mendorong, aroma dapur",a:[
+["Mengambil finger food sendiri (potongan lunak ukuran aman, duduk tegak)","Pisang, pepaya, biskuit lunak","Genggaman jepit, kemandirian makan"],
+["Ayunan bayi yang aman, didampingi","Ayunan dengan sabuk pengaman","Pengalaman gerak dan keseimbangan"],
+["Merangkak naik tangga rendah (tangan ibu di belakang anak)","Tangga rumah dengan pengaman","Koordinasi gerak kasar, kekuatan tangan dan kaki"],
+["Mendorong benda ringan saat merangkak/berdiri berpegangan","Keranjang atau kardus ringan","Kekuatan otot, proprioseptif"],
+["Mencium aroma jahe, sereh, daun jeruk (tidak dimasukkan ke mulut)","Rempah dapur","Penciuman, eksplorasi aroma"],
+["Memegang makanan bertekstur beragam","Pisang, buah naga, nasi tim","Pengalaman taktil, terbiasa tekstur lengket/basah"]]},
+{t:"13–18 bulan",n:"Bantuan dapur sederhana dan mengupas",a:[
+["Mengupas pisang atau telur rebus (ibu buka 1/4 dulu)","Pisang, telur rebus","Dua tangan bekerja sama, motorik halus"],
+["Memindahkan baju antar ember (ember kering/ringan)","Ember plastik, baju","Perencanaan gerak, kekuatan lengan"],
+["Memindahkan bawang utuh antar wadah (tidak boleh masuk mulut)","Bawang, mangkuk","Memilah benda, motorik halus, fokus"],
+["Memasukkan daun salam atau sereh ke wadah","Daun salam, sereh, wadah plastik","Koordinasi mata-tangan"],
+["Mengambilkan barang sederhana yang diminta","Kaos kaki, baju, gelas plastik","Berjalan terarah, memahami instruksi"]]},
+{t:"19–24 bulan",n:"Memotong bahan lunak dan taktil bumbu",a:[
+["Memotong bahan lunak dengan pisau plastik (bantuan fisik bertahap)","Pisau plastik, tempe, tahu, pisang matang","Tekanan genggaman, motorik halus"],
+["Mengaduk bahan matang yang sudah dingin (kompor mati, wajan tidak panas)","Wajan, sendok kayu, tempe/tahu goreng dingin","Fokus, kontrol gerak tangan"],
+["Melumuri tahu atau tempe dengan bumbu halus","Tahu/tempe, bumbu halus","Pengalaman taktil basah/lengket"],
+["Mencuci sandal dengan sabun dan sikat (air dangkal, awasi agar sabun tidak masuk mata/mulut)","Sandal anak, sikat, sabun, baskom","Gerak kasar tangan, busa, kemandirian"],
+["Mengambil benda dari rak rendah","Barang sederhana, rak rendah","Menjangkau, memecahkan masalah ruang"],
+["Membereskan mainan bersama sebelum tidur","Mainan, wadah","Rutinitas malam, memilah, membungkuk-memindahkan"]]},
+{t:"25–30 bulan",n:"Kemandirian rumah dan motorik lebih kompleks",a:[
+["Menyapu dan mengelap lantai dengan kain lembap (air biasa)","Sapu kecil, kain pel","Gerak seluruh tubuh, keseimbangan"],
+["Mengupas kentang rebus yang sudah dingin","Kentang rebus","Kekuatan jari"],
+["Mencuci sepeda anak dengan spons dan air sabun (di luar area jalan)","Gayung, spons, sabun","Gerak kasar, proprioseptif, sensori basah-busa"],
+["Mencuci alat makan plastik","Spons, mangkuk/sendok plastik","Menggosok, membilas, tanggung jawab"],
+["Bermain dengan kembang es dalam wadah (sebentar; tidak dimakan)","Kembang es, wadah","Pengalaman suhu dingin, bentuk"],
+["Mengaduk adonan dan meremas parutan kelapa","Parutan kelapa, adonan kue","Kekuatan remasan"],
+["Menuang air antar gelas","Gelas plastik, air","Kontrol takaran, pergelangan tangan"],
+["Menggunting kertas (gunting tumpul, dipegang bersama pada awalnya)","Gunting anak, kertas","Koordinasi dua tangan, kontrol alat"],
+["Mengelap meja atau wadah","Kain lap lembut","Gerak mengusap terarah"],
+["Membereskan dan memilah mainan ke keranjang","Keranjang/kotak","Persepsi visual, pengelompokan"],
+["Membuka-tutup dan menumpuk wadah plastik","Wadah ukuran beda","Penalaran ruang, motorik"],
+["Mendorong galon kosong atau kardus berisi benda ringan (pastikan tidak terguling)","Galon kosong/kardus","Heavy work proprioseptif"],
+["Melempar boneka/bola kain ke keranjang saat membereskan mainan","Boneka empuk, bola kain, keranjang","Koordinasi mata-tangan, perencanaan gerak"],
+["Menyiram tanaman dengan gayung atau gembor kecil (isi sedikit)","Tanaman, air","Keseimbangan membawa beban, menuang"]]},
+{t:"31–36 bulan",n:"Memilah tingkat lanjut dan gerak terarah",a:[
+["Memilah rempah ke wadahnya (tidak dimasukkan ke mulut)","Daun salam, sereh, jahe","Mengelompokkan, penciuman, visual"],
+["Memilah jepitan jemuran berdasarkan warna","Jepitan warna-warni","Kekuatan jari, mengenal warna"],
+["Memilah ikat rambut karet dan kain","Ikat rambut","Membedakan tekstur, memilah kategori"],
+["Menuang air dari botol sedang ke gelas","Botol, gelas plastik","Kontrol berat dan akurasi menuang"],
+["Menjemur pakaian ringan pada jemuran rendah","Pakaian ringan, jepitan","Dua tangan bekerja sama, kekuatan jari"],
+["Memanjat struktur rendah yang stabil dengan pendamping dekat","Tangga bermain, perosotan rendah","Gerak kasar, genggaman, kesadaran posisi tubuh"],
+["Mencuci alat makan plastik di wastafel (pijakan lebar anti-selip, tangan ibu menjaga)","Pijakan, alat makan plastik, spons","Keseimbangan, postur, pengalaman busa dan air"]]}
+];
+var L=["Belum","Mencoba","Mandiri"],V=["belum","mencoba","mandiri"];
+var KEY="sensori-v1",st={},m=0,tab="akt";
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function g(i,j){return st[i+"-"+j]||"belum"}
+function card(i,j,pick){var a=M[i].a[j],s=g(i,j);
+return '<div class="card"><h3>'+a[0]+'</h3><p class="meta">Bahan: '+a[1]+'<br>Kesempatan belajar: '+a[2]+'</p><div class="seg" role="group" aria-label="Status aktivitas">'+
+V.map(function(v,k){return '<button data-i="'+i+'" data-j="'+j+'" data-v="'+v+'" aria-pressed="'+(s===v)+'">'+L[k]+'</button>'}).join("")+'</div></div>'}
+var SAFE=["<b>Dalam jangkauan tangan.</b> Aktivitas di ketinggian, dekat air, atau memakai alat selalu didampingi dari dekat. Jangan tinggalkan anak dengan wadah berisi air.",
+"<b>Tersedak.</b> Potong makanan lunak berukuran aman, anak duduk tegak, hindari makanan keras, bulat, atau bertulang kecil.",
+"<b>Bahan mentah.</b> Jangan biarkan anak memasukkan bawang, rempah, atau daging ke mulut. Hindari melibatkan anak dengan daging atau unggas mentah, dan cuci tangan anak bila tersentuh.",
+"<b>Panas dan pembersih.</b> Memasak bersama hanya pada bahan matang dan dingin. Simpan bahan pembersih di luar jangkauan; untuk mengepel pakai air biasa.",
+"<b>Ketinggian.</b> Pakai pijakan bertapak lebar dan anti-selip dengan tangan dewasa menjaga. Hindari memanjat pagar atau perabot tidak stabil.",
+"<b>Benda kecil, tali, benang</b> disingkirkan dari jangkauan anak. Gunakan pisau plastik dan gunting anak berujung tumpul.",
+"<b>Ikuti kesiapan anak.</b> Jangan memaksa saat anak lelah atau menolak. Tegas melarang eksplorasi yang tidak aman, dan hentikan aktivitas bila sulit diarahkan."];
+function view(){var h="",i=m;
+if(tab==="akt"){
+var list=M[i].a.map(function(x,j){return j}).filter(function(j){return g(i,j)!=="mandiri"});
+var w=Math.floor(Date.now()/6048e5),p=[];
+for(var k=0;k<Math.min(3,list.length);k++)p.push(list[(w+k)%list.length]);
+h+='<h2 id="pickwrap">Tiga pilihan pekan ini</h2><div class="pick" id="pickwrap2">'+(p.length?p.map(function(j){return card(i,j)}).join(""):'<p>Semua aktivitas modul ini sudah mandiri. Coba modul usia berikutnya.</p>')+'</div>';
+h+='<h2>Semua aktivitas</h2>'+M[i].a.map(function(x,j){return card(i,j)}).join("");
+h+='<div class="act"><button class="btn o" id="pr">Cetak modul ini</button></div>';
+}else if(tab==="aman"){h='<h2>Panduan keselamatan</h2><ul class="l">'+SAFE.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><p class="small">Ini prinsip umum keselamatan anak, bukan hasil satu penelitian. Konfirmasikan kebutuhan anak Anda dengan dokter anak atau tenaga kesehatan.</p>'}
+else if(tab==="kons"){h='<h2>Kapan perlu berkonsultasi</h2><p>Aplikasi ini bukan alat skrining. Untuk memantau perkembangan, pakai checklist milestone dari program CDC <i>Learn the Signs. Act Early.</i> yang disusun bersama American Academy of Pediatrics. Milestone pada checklist revisi 2022 adalah kemampuan yang diharapkan dicapai sebagian besar anak (75% atau lebih) pada usia tertentu.</p><p>Bila ada milestone yang belum tercapai, bicarakan dengan tenaga kesehatan, jangan sekadar menunggu. Ibu atau Ayah yang merasa khawatir bisa langsung ke dokter anak, puskesmas, atau posyandu kapan pun.</p><p><a href="https://www.cdc.gov/ActEarly/Materials" target="_blank" rel="noopener">Checklist milestone CDC</a></p>'}
+else{h='<h2>Sumber</h2><ul class="l">'+
+'<li>Center on the Developing Child, Harvard University. <a href="https://developingchild.harvard.edu/key-concept/serve-and-return/" target="_blank" rel="noopener">Serve and Return</a>.</li>'+
+'<li>Zubler dkk. (2022). Evidence-informed milestones for developmental surveillance tools. <i>Pediatrics</i>, 149(3). <a href="https://pubmed.ncbi.nlm.nih.gov/35132439/" target="_blank" rel="noopener">PubMed</a>.</li>'+
+'<li>Schoen dkk. (2019). Ayres Sensory Integration untuk anak autis, tinjauan sistematis. <i>Autism Research</i>, 12(1). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6590432" target="_blank" rel="noopener">Akses terbuka</a>.</li>'+
+'<li>Schaaf dkk. (2018). Efficacy of occupational therapy using Ayres Sensory Integration. <i>AJOT</i>. <a href="https://www.pubmed.gov/29280711/" target="_blank" rel="noopener">PubMed</a>.</li>'+
+'<li>Acuña dkk. (2025). Ayres Sensory Integration untuk anak 0–12 tahun, tinjauan RCT. <i>AJOT</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/40193295/" target="_blank" rel="noopener">PubMed</a>.</li>'+
+'<li>Renungan nilai: QS An-Nahl 16:78 (<a href="https://quran.com/16/78" target="_blank" rel="noopener">Quran.com</a>); HR Bukhari 1385 (<a href="https://sunnah.com/bukhari:1385" target="_blank" rel="noopener">Sunnah.com</a>), 676, dan 5997. Dalil dipakai sebagai renungan, bukan bukti ilmiah.</li></ul>'+
+'<p class="small">Daftar lengkap dan catatan bukti ada di versi PDF panduan. Bukti untuk Ayres Sensory Integration masih diperdebatkan dan terutama berkaitan dengan terapi okupasi, bukan stimulasi rumah.</p>'}
+return h}
+function render(){
+document.getElementById("chips").innerHTML=M.map(function(x,k){return '<button class="chip" data-m="'+k+'" aria-pressed="'+(k===m)+'">'+x.t+'</button>'}).join("");
+document.getElementById("mname").textContent=M[m].n;
+var a=M[m].a,c=0;a.forEach(function(x,j){if(g(m,j)!=="belum")c++});
+document.getElementById("fill").style.width=Math.round(c/a.length*100)+"%";
+document.getElementById("prog").textContent=c+" dari "+a.length+" aktivitas sudah dicoba";
+var T=[["akt","Aktivitas"],["aman","Keselamatan"],["kons","Konsultasi"],["src","Sumber"]];
+document.getElementById("tabs").innerHTML=T.map(function(t){return '<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join("");
+document.getElementById("view").innerHTML=view();}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.m!==undefined){m=+b.dataset.m;render()}
+else if(b.dataset.t){tab=b.dataset.t;render()}
+else if(b.dataset.v){var y=window.scrollY;st[b.dataset.i+"-"+b.dataset.j]=b.dataset.v;save();render();window.scrollTo(0,y)}
+else if(b.id==="pr"){window.print()}});
+render();
+</script>
+</body>
+</html>
